@@ -1,0 +1,23 @@
+---
+import Heading from './Heading.astro';
+import { advantage as d } from '../data/site.js';
+---
+<section class="section section--dark on-dark" id="advantage">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <Heading text={d.heading} accent={d.accent} />
+      <p class="lead">{d.lead}</p>
+    </div>
+
+    <ol class="chain" data-reveal-group data-reveal-step="90">
+      {d.steps.map((s) => (
+        <li class="chain__step" data-reveal>
+          <span class="chain__n"></span>
+          <h3 class="chain__title">{s.title}</h3>
+          <p class="chain__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

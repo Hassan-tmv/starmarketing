@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from './../components/Icon.astro';
+import { site } from '../data/site.js';
+
+const links = [
+  { label: 'Digital Marketing', href: '/#digital-marketing', icon: 'trending-up' },
+  { label: 'Book Publishing',   href: '/#book-publishing',   icon: 'book-open' },
+  { label: 'Case Studies',      href: '/#portfolio',         icon: 'layers' },
+  { label: 'Contact Us',        href: '/#final-cta',         icon: 'mail' },
+];
+---
+<Base
+  title={`Page Not Found | ${site.name}`}
+  description="The page you were looking for could not be found."
+  canonical={`${site.canonical}404`}
+>
+  <Header />
+  <main id="main">
+    <section class="section section--cream nf">
+      <div class="container">
+        <div class="nf__inner">
+          <span class="eyebrow">Error 404</span>
+          <p class="nf__code" aria-hidden="true">404</p>
+          <h1 class="h-hero nf__title">This page took a <em>wrong turn.</em></h1>
+          <p class="lead nf__lead">
+            The link may be out of date, or the page may have moved. Everything below
+            is still exactly where you left it.
+          </p>
+
+          <div class="nf__cta">
+            <a class="btn btn-primary-navy" href="/">Back to homepage <Icon name="arrow-right" /></a>
+          </div>
+
+          <ul class="nf__links">
+            {links.map((l) => (
+              <li>
+                <a href={l.href}>
+                  <Icon name={l.icon} />
+                  <span>{l.label}</span>
+                  <Icon name="arrow-right" class="nf__arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,33 @@
+---
+import Heading from './Heading.astro';
+import { results as d } from '../data/site.js';
+---
+<section class="section section--band" id="results">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <Heading text={d.heading} accent={d.accent} />
+    </div>
+
+    <div class="filters" data-filters data-reveal>
+      {d.filters.map((f, n) => (
+        <button
+          class="filters__btn"
+          type="button"
+          data-filter={f.id}
+          aria-pressed={n === 0 ? 'true' : 'false'}
+        >{f.label}</button>
+      ))}
+    </div>
+
+    <div class="proof" data-filter-list aria-live="polite">
+      {d.items.map((i) => (
+        <div class="proof__cell" data-group={i.group}>
+          <span class="kicker">{i.kicker}</span>
+          <p class="proof__value">{i.value}</p>
+          <p class="proof__text">{i.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

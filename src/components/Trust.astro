@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import { trust } from '../data/site.js';
+---
+<section class="section section--dark on-dark">
+  <div class="container">
+    <div class="trust__rating" data-reveal>
+      <span class="trust__stars" role="img" aria-label="5 out of 5 stars">
+        {Array.from({ length: 5 }).map(() => <Icon name="star" />)}
+      </span>
+      <p>{trust.rating}</p>
+    </div>
+
+    <div class="row trust__stats g-0" data-reveal-group data-reveal-step="90">
+      {trust.stats.map((s) => (
+        <div class="col-6 col-lg-3">
+          <div class="stat" data-reveal>
+            <div class="stat__value" data-count={s.value}>{s.value}</div>
+            <div class="stat__label">{s.label}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="badges" data-reveal>
+      <p class="badges__title">{trust.badgeTitle}</p>
+      <ul class="badges__list">
+        {trust.badges.map((b) => (
+          <li class="badges__item"><Icon name={b.icon} />{b.label}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

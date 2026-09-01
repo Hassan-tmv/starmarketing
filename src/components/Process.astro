@@ -1,0 +1,52 @@
+---
+import Heading from './Heading.astro';
+import { process as d } from '../data/site.js';
+---
+<section class="section section--band" id="process">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <Heading text={d.heading} accent={d.accent} />
+      <p class="lead">{d.lead}</p>
+    </div>
+
+    <div class="d-flex justify-content-center" data-reveal>
+      <div class="tabs" role="tablist" aria-label="Process audience">
+        {d.tabs.map((t, n) => (
+          <button
+            class="tabs__btn"
+            type="button"
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-controls={`panel-${t.id}`}
+            aria-selected={n === 0 ? 'true' : 'false'}
+            tabindex={n === 0 ? '0' : '-1'}
+          >{t.label}</button>
+        ))}
+      </div>
+    </div>
+
+    {d.tabs.map((t, n) => (
+      <div
+        class="steps"
+        role="tabpanel"
+        id={`panel-${t.id}`}
+        aria-labelledby={`tab-${t.id}`}
+        tabindex="0"
+        hidden={n !== 0}
+      >
+        <div class="row g-4" data-reveal-group data-reveal-step="90">
+          {t.steps.map((s) => (
+            <div class="col-12 col-sm-6 col-lg-3 d-flex">
+              <article class="step" data-reveal>
+                <span class="step__n">{s.n}</span>
+                <h3 class="step__title">{s.title}</h3>
+                <p class="step__text">{s.text}</p>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

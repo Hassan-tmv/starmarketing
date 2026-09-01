@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import { img } from '../lib/images.js';
+import { portfolio as d } from '../data/site.js';
+---
+<section class="section section--white" id={d.id}>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <Heading text={d.heading} accent={d.accent} />
+      <p class="lead">{d.lead}</p>
+    </div>
+
+    <div class="row g-4" data-reveal-group data-reveal-step="100">
+      {d.items.map((c) => (
+        <div class="col-12 col-md-6 col-lg-4 d-flex">
+          <article class="case" data-reveal>
+            <div class="case__media">
+              <Image src={img(c.art)} alt={c.alt} width={640} height={400} loading="lazy" />
+            </div>
+            <div class="case__body">
+              <span class="kicker">{c.kicker}</span>
+              <h3 class="h-card case__title">{c.title}</h3>
+              <p class="case__text">{c.text}</p>
+              <div class="case__foot">
+                <a class="link-arrow" href="#final-cta">Read case study <Icon name="arrow-right" /></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+
+    <div class="section-cta" data-reveal>
+      <a class="btn btn-outline-ink" href={d.cta.href}>{d.cta.label} <Icon name="arrow-right" /></a>
+    </div>
+  </div>
+</section>

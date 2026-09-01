@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import { img } from '../lib/images.js';
+import { whoWeHelp as d } from '../data/site.js';
+---
+<section class="section section--white" id={d.id}>
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-12 col-lg-5">
+        <figure class="who__figure" data-reveal>
+          <Image
+            src={img('audiences')}
+            alt="A storefront, a growth chart, an e-commerce bag, an author's book and desk, and a connected audience network."
+            width={560}
+            height={620}
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div data-reveal>
+          <span class="eyebrow">{d.eyebrow}</span>
+          <Heading text={d.heading} accent={d.accent} />
+          <p class="lead who__lead">{d.lead}</p>
+        </div>
+
+        <ul class="who" data-reveal-group data-reveal-step="70">
+          {d.items.map((i) => (
+            <li class="who__row" data-reveal>
+              <span class="who__icon"><Icon name={i.icon} /></span>
+              <span class="who__body">
+                <span class="who__title">{i.title}</span>
+                <span class="who__text">{i.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <a class="btn btn-outline-ink who__cta" href={d.cta.href}>
+          {d.cta.label} <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

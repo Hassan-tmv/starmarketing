@@ -1,0 +1,41 @@
+---
+/**
+ * Shared by the digital-marketing and book-publishing sections. They carry the
+ * same information shape, so they share one component and differ only by
+ * ground colour and accent — repeating the layout is the point: it tells the
+ * reader the two halves of the business are equals.
+ */
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+
+interface Props { data: any; variant?: 'marketing' | 'publishing'; band?: boolean; }
+const { data: d, variant = 'marketing', band = false } = Astro.props;
+---
+<section class={`section ${band ? 'section--band' : 'section--white'}`} id={d.id}>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <Heading text={d.heading} accent={d.accent} />
+      <p class="lead">{d.lead}</p>
+    </div>
+
+    <div class="row g-4" data-reveal-group data-reveal-step="80">
+      {d.items.map((s) => (
+        <div class="col-12 col-sm-6 col-lg-4 d-flex">
+          <article class={`svc${variant === 'publishing' ? ' svc--pub' : ''}`} data-reveal>
+            <span class="svc__icon"><Icon name={s.icon} /></span>
+            <h3 class="h-card">{s.title}</h3>
+            <p class="svc__text">{s.text}</p>
+            <div class="svc__foot">
+              <a class="link-arrow" href="#final-cta">{s.cta} <Icon name="arrow-right" /></a>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+
+    <div class="section-cta" data-reveal>
+      <a class="btn btn-outline-ink" href={d.cta.href}>{d.cta.label} <Icon name="arrow-right" /></a>
+    </div>
+  </div>
+</section>

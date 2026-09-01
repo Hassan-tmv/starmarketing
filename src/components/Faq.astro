@@ -1,0 +1,39 @@
+---
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import { faq as d } from '../data/site.js';
+---
+<section class="section section--cream" id="faq">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <Heading text={d.heading} accent={d.accent} />
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <div class="faq" data-faq data-reveal>
+          {d.items.map((f, n) => (
+            <div class="faq__item">
+              <h3 class="m-0">
+                <button
+                  class="faq__q"
+                  type="button"
+                  id={`faq-q-${n}`}
+                  aria-expanded="false"
+                  aria-controls={`faq-a-${n}`}
+                >
+                  <span>{f.q}</span>
+                  <span class="faq__sign"><Icon name="plus" /></span>
+                </button>
+              </h3>
+              <div class="faq__a" id={`faq-a-${n}`} role="region" aria-labelledby={`faq-q-${n}`}>
+                <div>{f.a}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

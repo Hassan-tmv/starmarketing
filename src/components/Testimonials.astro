@@ -1,0 +1,31 @@
+---
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import { testimonials as d } from '../data/site.js';
+---
+<section class="section section--white" id="testimonials">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <Heading text={d.heading} accent={d.accent} />
+    </div>
+
+    <div class="row g-4" data-reveal-group data-reveal-step="120">
+      {d.items.map((t) => (
+        <div class="col-12 col-lg-6 d-flex">
+          <figure class="quote m-0" data-reveal>
+            <span class="quote__mark"><Icon name="quote" /></span>
+            <blockquote class="quote__text m-0"><p>{t.quote}</p></blockquote>
+            <figcaption class="quote__foot">
+              <span>
+                <span class="quote__name">{t.name}</span>
+                <span class="quote__role d-block">{t.role}</span>
+              </span>
+              <span class="quote__tag">{t.tag}</span>
+            </figcaption>
+          </figure>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

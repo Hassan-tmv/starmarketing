@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { finalCta as d } from '../data/site.js';
+---
+<section class="section section--dark on-dark" id={d.id}>
+  <div class="container">
+    <div class="row endcta__grid g-0" data-reveal-group data-reveal-step="120">
+      {d.panels.map((p) => (
+        <div class="col-12 col-md-6">
+          <div class="endcta__panel" data-reveal>
+            <span class="endcta__side">{p.side}</span>
+            <h2 class="endcta__title">{p.title}</h2>
+            <p class="endcta__text">{p.text}</p>
+            <a class="btn btn-gold" href={p.cta.href}>{p.cta.label} <Icon name="arrow-right" /></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

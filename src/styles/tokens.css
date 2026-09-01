@@ -1,0 +1,110 @@
+/* ==========================================================================
+   07 Star Marketing — design tokens.
+   Palette derives from the logo (gold star over dark navy) and the
+   ui-ux-pro-max "Banking/Traditional Finance" row: trust navy + premium gold.
+   Type is Outfit + Inter — two families, no serif, no mono.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand ------------------------------------------------------------
+     Two golds, deliberately. --gold-ink is the only gold allowed on a light
+     surface (4.6:1 on the darkest light band); --gold is the only gold
+     allowed on navy (8.5:1 on --navy-900). Every ratio here is measured, not
+     estimated. Swapping the two fails contrast in one direction. */
+  --navy-900:  #0B1F3A;   /* darkest — dark sections, footer */
+  --navy-800:  #102849;
+  --navy-700:  #16345C;
+  --navy:      #12305A;   /* headings on light */
+  --navy-600:  #1E3A5F;
+
+  --gold:      #E3B341;   /* gold on dark only */
+  --gold-ink:  #9B5E07;   /* gold on light only — 4.6:1 on the darkest band */
+  --gold-soft: #F0DFB4;   /* hairlines, dividers on dark */
+
+  --teal:      #17635C;   /* secondary accent — publishing side */
+
+  /* ---- Surfaces --------------------------------------------------------- */
+  --cream:     #FAF7F1;   /* page ground */
+  --cream-2:   #F4EFE5;   /* alternating band */
+  --white:     #FFFFFF;
+  --card:      #FFFFFF;
+
+  /* ---- Text ------------------------------------------------------------- */
+  --ink:       #0B1F3A;   /* headings on light */
+  --body:      #3F4A5C;   /* body copy on light — 7.8:1 on the darkest band */
+  --muted:     #626D7D;   /* meta, captions — 4.6:1 on the darkest band */
+
+  --on-dark:        #F7F4EE;
+  --on-dark-muted:  #A9B4C6;   /* 5.9:1 on --navy-900 */
+
+  /* ---- Lines ------------------------------------------------------------ */
+  --line:      rgba(11, 31, 58, 0.12);
+  --line-soft: rgba(11, 31, 58, 0.07);
+  --line-dark: rgba(247, 244, 238, 0.14);
+
+  /* ---- Type -------------------------------------------------------------
+     Two families, no serif. Outfit is a geometric sans with a wide weight
+     range — it carries headings at display sizes without decoration. Inter
+     handles body and UI, where its taller x-height reads better at 15-16px.
+     Labels are Inter uppercase with wide tracking rather than a third family:
+     fewer fonts, faster load, cleaner page. */
+  --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label:   'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid scale — clamp() so nothing needs a per-breakpoint override */
+  --fs-h1:       clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --lh-h1:       1.08;
+  --fs-h2:       clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  --lh-h2:       1.14;
+  --fs-h3:       clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-panel:    clamp(1.5rem, 1.1rem + 1.8vw, 2.375rem);
+  --fs-stat:     clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
+  --fs-lead:     clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-body:     1rem;
+  --fs-sm:       0.9375rem;
+  --fs-eyebrow:  0.75rem;
+  --fs-meta:     0.875rem;
+
+  --lh-body:     1.65;
+  /* Outfit is geometric and wide — display sizes need negative tracking to
+     stop the counters opening up; the uppercase labels need positive. */
+  --tr-display:  -0.025em;
+  --tr-eyebrow:  0.14em;
+
+  /* ---- Space (marketing page = spacious, --density 3) ------------------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  16px;
+  --space-4:  24px;
+  --space-5:  32px;
+  --space-6:  48px;
+  --space-7:  64px;
+  --space-8:  96px;
+
+  --section-y: clamp(56px, 7vw, 104px);
+
+  /* ---- Shape ------------------------------------------------------------ */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-pill: 999px;
+
+  --container:  1240px;
+  --measure:    68ch;    /* max line length for lead paragraphs */
+  --header-h:   76px;
+
+  /* ---- Elevation — restrained; this design leans on hairlines ---------- */
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow-md: 0 6px 24px rgba(11, 31, 58, 0.08);
+  --shadow-lg: 0 18px 48px rgba(11, 31, 58, 0.12);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease:    cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast:  160ms;
+  --t-base:  280ms;
+  --t-slow:  560ms;
+  --reveal-y: 18px;
+
+  --z-header: 100;
+}

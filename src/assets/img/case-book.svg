@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+  <rect width="640" height="400" fill="#F4EFE5"/>
+
+  <!-- open interior spread, behind -->
+  <g>
+    <rect x="112" y="96" width="180" height="240" rx="4" fill="#FFFFFF" stroke="#0B1F3A" stroke-opacity="0.12"/>
+    <g fill="#0B1F3A" fill-opacity="0.13">
+      <rect x="136" y="132" width="132" height="6" rx="3"/>
+      <rect x="136" y="150" width="132" height="6" rx="3"/>
+      <rect x="136" y="168" width="104" height="6" rx="3"/>
+      <rect x="136" y="196" width="132" height="6" rx="3"/>
+      <rect x="136" y="214" width="132" height="6" rx="3"/>
+      <rect x="136" y="232" width="118" height="6" rx="3"/>
+      <rect x="136" y="260" width="132" height="6" rx="3"/>
+      <rect x="136" y="278" width="88"  height="6" rx="3"/>
+    </g>
+    <!-- chapter mark -->
+    <rect x="136" y="112" width="34" height="7" rx="3.5" fill="#9B5E07"/>
+  </g>
+
+  <!-- spine shadow -->
+  <rect x="292" y="96" width="10" height="240" fill="#0B1F3A" fill-opacity="0.10"/>
+
+  <!-- finished cover, front -->
+  <g>
+    <rect x="302" y="72" width="196" height="264" rx="5" fill="#0B1F3A"/>
+    <rect x="302" y="72" width="9" height="264" rx="2" fill="#FAF7F1" fill-opacity="0.10"/>
+
+    <!-- gold star mark -->
+    <path d="M400 122l9.9 20.6 22.6 3-16.4 15.8 4 22.4-20.1-10.7-20.1 10.7 4-22.4-16.4-15.8 22.6-3z"
+          fill="#E3B341"/>
+
+    <!-- title lines -->
+    <rect x="338" y="212" width="124" height="9" rx="4.5" fill="#F7F4EE" fill-opacity="0.92"/>
+    <rect x="356" y="232" width="88"  height="9" rx="4.5" fill="#F7F4EE" fill-opacity="0.92"/>
+
+    <line x1="368" y1="262" x2="432" y2="262" stroke="#E3B341" stroke-width="1.5"/>
+
+    <!-- author line -->
+    <rect x="362" y="278" width="76" height="7" rx="3.5" fill="#F7F4EE" fill-opacity="0.45"/>
+  </g>
+
+  <!-- retailer ticks -->
+  <g>
+    <circle cx="530" cy="140" r="14" fill="#FAF7F1" stroke="#0B1F3A" stroke-opacity="0.14"/>
+    <path d="M524 140l4 4 8-9" fill="none" stroke="#9B5E07" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="530" cy="204" r="14" fill="#FAF7F1" stroke="#0B1F3A" stroke-opacity="0.14"/>
+    <path d="M524 204l4 4 8-9" fill="none" stroke="#9B5E07" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <circle cx="530" cy="268" r="14" fill="#FAF7F1" stroke="#0B1F3A" stroke-opacity="0.14"/>
+    <path d="M524 268l4 4 8-9" fill="none" stroke="#9B5E07" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

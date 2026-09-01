@@ -1,0 +1,14 @@
+---
+/**
+ * Section heading. Splits `text` around `accent` and wraps that run in <em>,
+ * which global.css paints in the brand gold + display italic.
+ */
+interface Props { text: string; accent?: string; as?: string; class?: string; id?: string; }
+const { text, accent, as: Tag = 'h2', class: cls = 'h-sec', id } = Astro.props;
+
+const i = accent ? text.indexOf(accent) : -1;
+const before = i >= 0 ? text.slice(0, i) : text;
+const mid    = i >= 0 ? accent : '';
+const after  = i >= 0 ? text.slice(i + accent.length) : '';
+---
+<Tag class={cls} id={id}>{before}<em>{mid}</em>{after}</Tag>

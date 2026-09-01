@@ -1,0 +1,71 @@
+---
+/**
+ * Inlines a Lucide icon at build time. Inlining (rather than <img src>) is what
+ * lets the icon inherit currentColor, so one icon works on both the cream and
+ * navy surfaces without a second asset.
+ *
+ * Decorative by default (aria-hidden). Pass `label` only when the icon carries
+ * meaning no adjacent text already conveys.
+ */
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props { name: string; class?: string; label?: string; }
+const { name, class: cls = '', label } = Astro.props;
+
+/** site icon name -> lucide file name */
+const LUCIDE: Record<string, string> = {
+  /* nav + ui */
+  'arrow-right': 'arrow-right', 'arrow-up-right': 'arrow-up-right',
+  'arrow-up': 'arrow-up', 'chevron-down': 'chevron-down',
+  menu: 'menu', x: 'x', plus: 'plus', minus: 'minus',
+  check: 'check', 'check-circle': 'circle-check', star: 'star',
+  quote: 'quote', phone: 'phone', mail: 'mail',
+
+  /* what we do / why us */
+  'trending-up': 'trending-up', compass: 'compass', layers: 'layers',
+  users: 'users', 'badge-check': 'badge-check', newspaper: 'newspaper',
+
+  /* marketing services */
+  search: 'search', target: 'target', 'share-2': 'share-2',
+  'pen-tool': 'pen-tool', monitor: 'monitor',
+
+  /* publishing services */
+  feather: 'feather', 'square-pen': 'square-pen', palette: 'palette',
+  layout: 'layout-template', globe: 'globe', megaphone: 'megaphone',
+  'book-open': 'book-open', library: 'library',
+
+  /* who we help */
+  'building-2': 'building-2', 'shopping-bag': 'shopping-bag',
+  rocket: 'rocket', briefcase: 'briefcase',
+};
+
+const root = process.cwd();
+const safe = name.replace(/[^a-z0-9-]/gi, '');
+let svg = '';
+
+if (LUCIDE[safe]) {
+  const p = join(root, 'node_modules', 'lucide-static', 'icons', `${LUCIDE[safe]}.svg`);
+  if (existsSync(p)) svg = readFileSync(p, 'utf8');
+}
+if (!svg) {
+  const p = join(root, 'public', 'icons', `${safe}.svg`);
+  if (existsSync(p)) svg = readFileSync(p, 'utf8');
+}
+
+if (svg) {
+  svg = svg.replace(/<!--[\s\S]*?-->/g, '').replace(/\s{2,}/g, ' ').trim();
+  // Lucide ships its own class="lucide …"; strip it so we never emit a
+  // duplicate class attribute (invalid HTML — the second one is ignored).
+  svg = svg.replace(/^<svg([^>]*)>/, (_m, a) => `<svg${a.replace(/\sclass="[^"]*"/g, '')}>`);
+  const attrs = [
+    `class="icon ${cls}".trim()`.replace('.trim()', ''),
+    label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"',
+    'focusable="false"',
+  ].join(' ');
+  svg = svg
+    .replace(/<svg\b/, `<svg ${attrs}`)
+    .replace(/\swidth="24"|\sheight="24"/g, '');
+}
+---
+<Fragment set:html={svg} />

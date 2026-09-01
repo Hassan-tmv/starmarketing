@@ -1,0 +1,34 @@
+---
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import { whatWeDo as d } from '../data/site.js';
+---
+<section class="section section--white" id="what-we-do">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <Heading text={d.heading} accent={d.accent} />
+      <p class="lead">{d.lead}</p>
+    </div>
+
+    <div class="row g-4" data-reveal-group data-reveal-step="120">
+      {d.cards.map((c, n) => (
+        <div class="col-12 col-lg-6 d-flex">
+          <article class={`duo${n === 1 ? ' duo--publishing' : ''}`} data-reveal>
+            <span class="kicker">{c.kicker}</span>
+            <h3 class="duo__title">{c.title}</h3>
+            <p class="duo__text">{c.text}</p>
+            <ul class="duo__list">
+              {c.items.map((i) => <li><Icon name="check" />{i}</li>)}
+            </ul>
+            <div class="duo__foot">
+              <a class="btn btn-primary-navy" href={c.cta.href}>
+                {c.cta.label} <Icon name="arrow-right" />
+              </a>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { site, footer as d } from '../data/site.js';
+---
+<footer class="ftr on-dark">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-12 col-lg-4">
+        <a class="brand" href="/" aria-label={`${site.name} — home`}>
+          <span class="brand__mark" aria-hidden="true">07</span>
+          <span class="brand__text">
+            <span class="brand__name">Star Marketing</span>
+            <span class="brand__sub">Digital &amp; Publishing</span>
+          </span>
+        </a>
+        <p class="ftr__blurb">{d.blurb}</p>
+      </div>
+
+      {d.columns.map((col) => (
+        <div class="col-6 col-lg">
+          <h2 class="ftr__title">{col.title}</h2>
+          <ul class="ftr__links">
+            {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="ftr__bar">
+      <p class="ftr__copy">{d.copyright}</p>
+      <p class="ftr__legal">
+        {d.legal.map((l, n) => (
+          <>
+            {n > 0 && <span aria-hidden="true">|</span>}
+            <a href={l.href}>{l.label}</a>
+          </>
+        ))}
+      </p>
+    </div>
+  </div>
+
+  <button class="to-top" type="button" data-to-top aria-label="Back to top">
+    <Icon name="arrow-up" />
+  </button>
+</footer>
