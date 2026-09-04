@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import DuoSplit from '../components/DuoSplit.astro';
 import Trust from '../components/Trust.astro';
 import WhatWeDo from '../components/WhatWeDo.astro';
 import WhyUs from '../components/WhyUs.astro';
@@ -21,20 +22,25 @@ import { marketing, publishing } from '../data/site.js';
 <Base>
   <Header />
   <main id="main">
-    <Hero />                                                        {/* 01 Hero + split */}
-    <Trust />                                                       {/* 01c/d Trust + badges */}
-    <WhatWeDo />                                                    {/* 02 What We Do */}
-    <WhyUs />                                                       {/* 03 Why 07 Star */}
-    <ServiceGrid data={marketing} variant="marketing" />            {/* 04 Digital Marketing */}
-    <ServiceGrid data={publishing} variant="publishing" band />     {/* 05 Book Publishing */}
-    <Advantage />                                                   {/* 06 Book into a brand */}
-    <WhoWeHelp />                                                   {/* 07 Who We Help */}
-    <Process />                                                     {/* 08 Our Process */}
-    <Portfolio />                                                   {/* 09 Case studies */}
-    <Results />                                                     {/* 10 Results */}
-    <Testimonials />                                                {/* 11 Testimonials */}
-    <Faq />                                                         {/* 12 FAQ */}
-    <FinalCta />                                                    {/* 13 Final CTA */}
+    <Hero />                                                       {/* 01 Hero, photo + scrim */}
+    <DuoSplit />                                                   {/* 01b Businesses, then Authors */}
+    <Trust />                                                      {/* 01c Trust + badges */}
+    <WhatWeDo />                                                   {/* 02 What We Do */}
+    <WhyUs />                                                      {/* 03 Why 07 Star */}
+
+    {/* Marketing leads: it runs first and on the plain white ground, which
+        reads as the primary track. Publishing follows on the red-tinted band. */}
+    <ServiceGrid data={marketing} variant="marketing" />           {/* 04 Digital Marketing */}
+    <ServiceGrid data={publishing} variant="publishing" band />    {/* 05 Book Publishing */}
+
+    <Advantage />                                                  {/* 06 Book into a brand */}
+    <WhoWeHelp />                                                  {/* 07 Who We Help */}
+    <Process />                                                    {/* 08 Our Process */}
+    <Portfolio />                                                  {/* 09 Case studies */}
+    <Results />                                                    {/* 10 Results */}
+    <Testimonials />                                               {/* 11 Testimonials */}
+    <Faq />                                                        {/* 12 FAQ */}
+    <FinalCta />                                                   {/* 13 Final CTA */}
   </main>
-  <Footer />                                                        {/* 14 Footer */}
+  <Footer />                                                       {/* 14 Footer */}
 </Base>

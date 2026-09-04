@@ -1,9 +1,10 @@
 ---
+/** Bootstrap accordion — the open/close behaviour is Bootstrap's collapse
+ *  plugin, so there is no hand-written accordion JS. */
 import Heading from './Heading.astro';
-import Icon from './Icon.astro';
 import { faq as d } from '../data/site.js';
 ---
-<section class="section section--cream" id="faq">
+<section class="section section--light" id="faq">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="eyebrow">{d.eyebrow}</span>
@@ -12,23 +13,26 @@ import { faq as d } from '../data/site.js';
 
     <div class="row justify-content-center">
       <div class="col-12 col-lg-10">
-        <div class="faq" data-faq data-reveal>
+        <div class="accordion accordion-flush faq" id="faqAccordion" data-reveal>
           {d.items.map((f, n) => (
-            <div class="faq__item">
-              <h3 class="m-0">
+            <div class="accordion-item">
+              <h3 class="accordion-header" id={`faq-h-${n}`}>
                 <button
-                  class="faq__q"
+                  class={`accordion-button${n === 0 ? '' : ' collapsed'}`}
                   type="button"
-                  id={`faq-q-${n}`}
-                  aria-expanded="false"
+                  data-bs-toggle="collapse"
+                  data-bs-target={`#faq-a-${n}`}
+                  aria-expanded={n === 0 ? 'true' : 'false'}
                   aria-controls={`faq-a-${n}`}
-                >
-                  <span>{f.q}</span>
-                  <span class="faq__sign"><Icon name="plus" /></span>
-                </button>
+                >{f.q}</button>
               </h3>
-              <div class="faq__a" id={`faq-a-${n}`} role="region" aria-labelledby={`faq-q-${n}`}>
-                <div>{f.a}</div>
+              <div
+                id={`faq-a-${n}`}
+                class={`accordion-collapse collapse${n === 0 ? ' show' : ''}`}
+                aria-labelledby={`faq-h-${n}`}
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">{f.a}</div>
               </div>
             </div>
           ))}

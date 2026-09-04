@@ -1,58 +1,55 @@
 ---
+/**
+ * Hero: copy in the left column, banner artwork bleeding off the right edge.
+ *
+ * The artwork already carries its own dark ground on the left, so the two
+ * meet without a hard seam. The copy is held inside a col-lg-6 and the image
+ * starts at the 50% line on desktop, which is what keeps the text clear of
+ * the figure in the illustration rather than sitting on top of her.
+ */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { img } from '../lib/images.js';
+import heroBanner from '../assets/img/hero-banner.webp';
 import { hero, split } from '../data/site.js';
-
-const i = hero.title.indexOf(hero.accent);
-const before = i >= 0 ? hero.title.slice(0, i) : hero.title;
-const accent = i >= 0 ? hero.accent : '';
 ---
-<section class="section hero section--cream">
-  <div class="container">
-    <div class="hero__head" data-reveal>
-      <span class="eyebrow">{hero.eyebrow}</span>
-      <h1 class="h-hero">{before}<em>{accent}</em></h1>
-      <p class="lead hero__lead">{hero.text}</p>
-      <div class="hero__cta">
-        <a class="btn btn-primary-navy" href={hero.cta.href}>
-          {hero.cta.label} <Icon name="arrow-right" />
-        </a>
-      </div>
-    </div>
+<section class="hero position-relative overflow-hidden">
+  <div class="hero__art" aria-hidden="true">
+    <Image
+      src={heroBanner}
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
 
-    {/* Visual restatement of the split below it: marketing left, publishing
-        right, divided by the same gold star rule. */}
-    <figure class="hero__figure" data-reveal>
-      <Image
-        src={img('hero-duo')}
-        alt="Left: a marketing dashboard with a rising performance curve. Right: a finished book cover and interior spread ready for retailers."
-        width={1200}
-        height={340}
-        loading="eager"
-      />
-    </figure>
+  <div class="container position-relative hero__in">
+    <div class="row">
+      <div class="col-12 col-lg-6">
+        <div class="hero__copy" data-reveal>
+          <span class="eyebrow eyebrow--onDark">{hero.eyebrow}</span>
 
-    <div class="split">
-      <div class="row split__grid g-0" data-reveal-group data-reveal-step="120">
-        {split.panels.map((p, n) => (
-          <div class="col-12 col-md-6">
-            <div class={`split__panel${n === 1 ? ' split__panel--authors' : ''}`} data-reveal>
-              <span class="split__side"><Icon name={p.icon} />{p.side}</span>
-              <h2 class="split__title">{p.title}</h2>
-              <p class="split__text">{p.text}</p>
-              <a class="btn btn-outline-ink" href={p.cta.href}>
-                {p.cta.label} <Icon name="arrow-right" />
-              </a>
-              <p class="split__meta">{p.meta}</p>
-            </div>
+          <h1 class="h-hero hero__title">
+            <span class="t-mk">Grow Your Business.</span>{' '}
+            <span class="t-mk">Build Your Brand.</span>{' '}
+            <span class="t-pb">Publish Your Book.</span>
+          </h1>
+
+          <p class="lead hero__lead">{hero.text}</p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-light-brand" href={hero.cta.href}>
+              {hero.cta.label} <Icon name="arrow-right" />
+            </a>
+            <a class="btn btn-ghost-light" href="#book-publishing">
+              Publishing services <Icon name="arrow-right" />
+            </a>
           </div>
-        ))}
-      </div>
 
-      <ul class="strip" data-reveal>
-        {split.strip.map((s) => <li class="strip__item">{s}</li>)}
-      </ul>
+          <ul class="hero__strip list-unstyled d-flex flex-wrap mb-0">
+            {split.strip.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>

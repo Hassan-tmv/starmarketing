@@ -1,0 +1,63 @@
+---
+/**
+ * The two alternating service panels under the hero.
+ * Marketing sits first (priority service) with its image on the left;
+ * publishing follows with its image on the right, so the page zig-zags.
+ *
+ * The section takes `.id-marketing` / `.id-publishing`, which is the only
+ * thing that recolours it — see tokens.css.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { duo } from '../data/site.js';
+
+const i = (t, a) => {
+  const at = a ? t.indexOf(a) : -1;
+  return at >= 0
+    ? [t.slice(0, at), a, t.slice(at + a.length)]
+    : [t, '', ''];
+};
+---
+{duo.map((p, n) => (
+  <section
+    class={`section duo-split id-${p.identity} ${n % 2 === 1 ? 'section--band' : 'section--white'}`}
+    id={p.id}
+  >
+    <div class="container">
+      <div class={`row g-5 align-items-center${p.flip ? ' flex-lg-row-reverse' : ''}`}>
+        <div class="col-12 col-lg-6">
+          <div class="duo-split__body" data-reveal>
+            <span class="eyebrow">{p.eyebrow}</span>
+            <h2 class="h-sec duo-split__title">
+              {i(p.title, p.accent)[0]}<em>{i(p.title, p.accent)[1]}</em>{i(p.title, p.accent)[2]}
+            </h2>
+            <p class="lead duo-split__text">{p.text}</p>
+
+            <ul class="duo-split__points">
+              {p.points.map((pt) => (
+                <li><Icon name="check" />{pt}</li>
+              ))}
+            </ul>
+
+            <div class="duo-split__foot">
+              <a class={`btn ${p.identity === 'marketing' ? 'btn-brand' : 'btn-red'}`} href={p.cta.href}>
+                {p.cta.label} <Icon name="arrow-right" />
+              </a>
+              <span class="duo-split__meta">{p.meta}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <figure class="duo-split__figure" data-reveal>
+            <Image src={p.art} alt={p.alt} width={1200} loading="lazy" />
+            <figcaption class="duo-split__badge">
+              <Icon name={p.identity === 'marketing' ? 'trending-up' : 'book-open'} />
+              {p.eyebrow}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+))}

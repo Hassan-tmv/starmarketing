@@ -1,8 +1,10 @@
 ---
+/** Bootstrap nav-pills + tab panes. Bootstrap's tab plugin handles selection,
+ *  roving focus and ARIA state, so there is no hand-written tabs module. */
 import Heading from './Heading.astro';
 import { process as d } from '../data/site.js';
 ---
-<section class="section section--band" id="process">
+<section class="section section--band id-marketing" id="process">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="eyebrow">{d.eyebrow}</span>
@@ -11,42 +13,46 @@ import { process as d } from '../data/site.js';
     </div>
 
     <div class="d-flex justify-content-center" data-reveal>
-      <div class="tabs" role="tablist" aria-label="Process audience">
+      <ul class="nav nav-pills tabs" role="tablist">
         {d.tabs.map((t, n) => (
-          <button
-            class="tabs__btn"
-            type="button"
-            role="tab"
-            id={`tab-${t.id}`}
-            aria-controls={`panel-${t.id}`}
-            aria-selected={n === 0 ? 'true' : 'false'}
-            tabindex={n === 0 ? '0' : '-1'}
-          >{t.label}</button>
+          <li class="nav-item" role="presentation">
+            <button
+              class={`nav-link${n === 0 ? ' active' : ''}`}
+              id={`tab-${t.id}`}
+              data-bs-toggle="pill"
+              data-bs-target={`#panel-${t.id}`}
+              type="button"
+              role="tab"
+              aria-controls={`panel-${t.id}`}
+              aria-selected={n === 0 ? 'true' : 'false'}
+            >{t.label}</button>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
 
-    {d.tabs.map((t, n) => (
-      <div
-        class="steps"
-        role="tabpanel"
-        id={`panel-${t.id}`}
-        aria-labelledby={`tab-${t.id}`}
-        tabindex="0"
-        hidden={n !== 0}
-      >
-        <div class="row g-4" data-reveal-group data-reveal-step="90">
-          {t.steps.map((s) => (
-            <div class="col-12 col-sm-6 col-lg-3 d-flex">
-              <article class="step" data-reveal>
-                <span class="step__n">{s.n}</span>
-                <h3 class="step__title">{s.title}</h3>
-                <p class="step__text">{s.text}</p>
-              </article>
-            </div>
-          ))}
+    <div class="tab-content mt-5">
+      {d.tabs.map((t, n) => (
+        <div
+          class={`tab-pane fade${n === 0 ? ' show active' : ''}`}
+          id={`panel-${t.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${t.id}`}
+          tabindex="0"
+        >
+          <div class="row g-4">
+            {t.steps.map((s) => (
+              <div class="col-12 col-sm-6 col-lg-3">
+                <article class="step h-100">
+                  <span class="step__n">{s.n}</span>
+                  <h3 class="step__title">{s.title}</h3>
+                  <p class="step__text mb-0">{s.text}</p>
+                </article>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 </section>

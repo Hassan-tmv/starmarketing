@@ -24,7 +24,7 @@ const {
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="theme-color" content="#0D0D0D" />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -40,6 +40,11 @@ const {
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <slot />
-  <script>import '../scripts/main.js';</script>
+  {/* Bootstrap's own bundle drives the navbar collapse, dropdowns, tabs and
+      accordion — no hand-written equivalents. */}
+  <script>
+    import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+    import '../scripts/main.js';
+  </script>
 </body>
 </html>

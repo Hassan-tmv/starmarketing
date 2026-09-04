@@ -3,17 +3,17 @@ import Heading from './Heading.astro';
 import Icon from './Icon.astro';
 import { whyUs as d } from '../data/site.js';
 ---
-<section class="section section--band" id="why-us">
+<section class="section section--band id-marketing" id="why-us">
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-12 col-lg-5">
-        <div class="why__text" data-reveal>
+        <div data-reveal>
           <span class="eyebrow">{d.eyebrow}</span>
           <Heading text={d.heading} accent={d.accent} />
-          <div class="why__paras">
-            {d.paras.map((p) => <p class="lead">{p}</p>)}
+          <div class="d-grid gap-3 mt-4">
+            {d.paras.map((p) => <p class="lead mb-0">{p}</p>)}
           </div>
-          <a class="btn btn-outline-ink" href={d.cta.href}>
+          <a class="btn btn-outline-brand mt-5" href={d.cta.href}>
             {d.cta.label} <Icon name="arrow-right" />
           </a>
         </div>
@@ -22,11 +22,13 @@ import { whyUs as d } from '../data/site.js';
       <div class="col-12 col-lg-7">
         <div class="row g-3" data-reveal-group data-reveal-step="90">
           {d.points.map((p) => (
-            <div class="col-12 col-sm-6 d-flex">
-              <article class="point" data-reveal>
-                <span class="point__icon"><Icon name={p.icon} /></span>
-                <h3 class="point__title">{p.title}</h3>
-                <p class="point__text">{p.text}</p>
+            <div class="col-12 col-sm-6">
+              <article class="card card-brand h-100" data-reveal>
+                <div class="card-body">
+                  <span class="icon-tile icon-tile--sm"><Icon name={p.icon} /></span>
+                  <h3 class="card-title h-card-sm">{p.title}</h3>
+                  <p class="card-text mb-0">{p.text}</p>
+                </div>
               </article>
             </div>
           ))}

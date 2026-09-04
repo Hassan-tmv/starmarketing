@@ -1,14 +1,45 @@
-/** Sticky-state shadow, mobile drawer, and mobile submenu disclosure. */
+/**
+ * Sticky header: shrink-on-scroll, scroll progress bar, mobile drawer and
+ * mobile submenu disclosure.
+ *
+ * The shrink state is written as a class and animated in CSS, so the scroll
+ * handler stays cheap and the whole thing degrades to a plain sticky bar
+ * when motion is reduced.
+ */
 export function initHeader() {
-  const hdr = document.querySelector('.hdr');
+  const hdr = document.querySelector('[data-header]');
   if (!hdr) return;
 
-  // 40px is the utility bar's height — the main bar only pins once that has
-  // scrolled past, so the stuck styling should start at the same moment.
-  const onScroll = () => hdr.classList.toggle('is-stuck', scrollY > 40);
-  onScroll();
+  const progress = hdr.querySelector('[data-progress]');
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const y = scrollY;
+
+    // Shrunk state only — the header never slides away. Hysteresis: it takes
+    // 56px to shrink but drops back below 24px, so a wheel nudge parked near
+    // the threshold cannot toggle the class every frame (that was the flicker).
+    if (!hdr.classList.contains('is-stuck') && y > 56) hdr.classList.add('is-stuck');
+    else if (hdr.classList.contains('is-stuck') && y < 24) hdr.classList.remove('is-stuck');
+
+    if (progress) {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+    }
+  };
+
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+
+  update();
   addEventListener('scroll', onScroll, { passive: true });
 
+  /* ---- Mobile drawer --------------------------------------------------- */
   const toggle = hdr.querySelector('.nav-toggle');
   const nav = hdr.querySelector('#site-nav');
   if (!toggle || !nav) return;

@@ -1,18 +1,17 @@
 import { initReveal }   from './modules/reveal.js';
 import { initHeader }   from './modules/header.js';
 import { initCounters } from './modules/counters.js';
-import { initTabs }     from './modules/tabs.js';
 import { initFilters }  from './modules/filters.js';
-import { initFaq }      from './modules/faq.js';
 import { initToTop }    from './modules/toTop.js';
 
+/* The accordion, tabs, navbar collapse and dropdowns are Bootstrap's own
+   components — its bundle is imported in Base.astro. Only behaviour Bootstrap
+   does not provide lives here. */
 const boot = () => {
   initReveal();
   initHeader();
   initCounters();
-  initTabs();
   initFilters();
-  initFaq();
   initToTop();
 };
 

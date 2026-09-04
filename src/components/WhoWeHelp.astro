@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Heading from './Heading.astro';
 import Icon from './Icon.astro';
-import { img } from '../lib/images.js';
+import audiences from '../assets/img/Built for Businesses, Brands & Authors.png';
 import { whoWeHelp as d } from '../data/site.js';
 ---
 <section class="section section--white" id={d.id}>
@@ -11,10 +11,8 @@ import { whoWeHelp as d } from '../data/site.js';
       <div class="col-12 col-lg-5">
         <figure class="who__figure" data-reveal>
           <Image
-            src={img('audiences')}
+            src={audiences}
             alt="A storefront, a growth chart, an e-commerce bag, an author's book and desk, and a connected audience network."
-            width={560}
-            height={620}
             loading="lazy"
           />
         </figure>
@@ -39,7 +37,7 @@ import { whoWeHelp as d } from '../data/site.js';
           ))}
         </ul>
 
-        <a class="btn btn-outline-ink who__cta" href={d.cta.href}>
+        <a class="btn btn-outline-brand who__cta" href={d.cta.href}>
           {d.cta.label} <Icon name="arrow-right" />
         </a>
       </div>

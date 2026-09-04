@@ -1,53 +1,85 @@
 /* ==========================================================================
    07 Star Marketing — design tokens.
-   Palette derives from the logo (gold star over dark navy) and the
-   ui-ux-pro-max "Banking/Traditional Finance" row: trust navy + premium gold.
+
+   The brand runs two service identities and the palette is what separates
+   them on the page:
+
+     DIGITAL MARKETING → charcoal  (--mk-*)   ← the priority service
+     BOOK PUBLISHING   → red       (--pb-*)
+
+   Sections opt into one by adding `.id-marketing` or `.id-publishing`, which
+   only re-point `--accent`. Every accented part (eyebrow rule, heading accent
+   word, icon tile, card top-rule, link arrow) reads `--accent`, so one class
+   on the section recolours the whole block. Never hardcode a brand colour in
+   a component or a rule — set the identity instead.
+
    Type is Outfit + Inter — two families, no serif, no mono.
    ========================================================================== */
 
 :root {
-  /* ---- Brand ------------------------------------------------------------
-     Two golds, deliberately. --gold-ink is the only gold allowed on a light
-     surface (4.6:1 on the darkest light band); --gold is the only gold
-     allowed on navy (8.5:1 on --navy-900). Every ratio here is measured, not
-     estimated. Swapping the two fails contrast in one direction. */
-  --navy-900:  #0B1F3A;   /* darkest — dark sections, footer */
-  --navy-800:  #102849;
-  --navy-700:  #16345C;
-  --navy:      #12305A;   /* headings on light */
-  --navy-600:  #1E3A5F;
+  /* ---- Digital marketing: charcoal -------------------------------------- */
+  --mk-900: #0D0D0D;   /* logo charcoal — dark sections, footer, accent on light */
+  --mk-800: #1A1A1A;
+  --mk-700: #2B2B2B;   /* hover fill for charcoal buttons */
+  --mk-600: #3D3D3D;
 
-  --gold:      #E3B341;   /* gold on dark only */
-  --gold-ink:  #9B5E07;   /* gold on light only — 4.6:1 on the darkest band */
-  --gold-soft: #F0DFB4;   /* hairlines, dividers on dark */
+  /* ---- Book publishing: red ---------------------------------------------
+     Two reds, deliberately, exactly like the two golds before them.
+     --pb-600 is the ONLY red allowed on a light surface (6.8:1 on the
+     darkest light band). --pb-400 is the ONLY red allowed on charcoal
+     (5.2:1 on --dark, 4.6:1 on --dark-2). It reaches only 3.8:1 on white, so
+     it must never appear on a light ground. Nudged up from the supplied
+     #D94A56, which cleared --dark but failed on the --dark-2 cards at 4.2:1.
+     `npm run check:contrast` enforces both directions. */
+  --pb-700: #730A0A;   /* deep — pressed states, gradient end */
+  --pb-600: #A61723;   /* primary red — accent on light, button fill */
+  --pb-400: #DC5762;   /* light red — accent on dark ONLY (4.6:1 on --dark-2) */
+  --pb-100: #F6DDDF;   /* tint — icon tiles, chips on light */
 
-  --teal:      #17635C;   /* secondary accent — publishing side */
+  /* The logo's own ramp, used for the brand rule and the mark's backdrop. */
+  --grad-brand: linear-gradient(135deg, #0D0D0D 0%, #730A0A 55%, #A61723 100%);
+  --grad-red:   linear-gradient(135deg, #A61723 0%, #730A0A 100%);
+
+  /* ---- Identity switch --------------------------------------------------
+     Default is marketing: it is the priority service, so anything not
+     explicitly marked publishing reads charcoal. */
+  --accent:         var(--mk-900);
+  --accent-strong:  var(--mk-900);
+  --accent-on-dark: #FFFFFF;
+  --accent-tint:    rgba(13, 13, 13, 0.06);
+  --accent-line:    rgba(13, 13, 13, 0.14);
 
   /* ---- Surfaces --------------------------------------------------------- */
-  --cream:     #FAF7F1;   /* page ground */
-  --cream-2:   #F4EFE5;   /* alternating band */
   --white:     #FFFFFF;
+  --surface:   #FFFFFF;   /* default page ground */
+  --surface-2: #F7F7F7;   /* alternating band */
+  --surface-3: #F2F2F2;   /* strongest light band — from the logo swatches */
+  --surface-pb: #FBF5F5;  /* red-tinted band, publishing sections */
   --card:      #FFFFFF;
+  --dark:      #0D0D0D;   /* dark sections */
+  --dark-2:    #1A1A1A;   /* cards inside a dark section */
 
   /* ---- Text ------------------------------------------------------------- */
-  --ink:       #0B1F3A;   /* headings on light */
-  --body:      #3F4A5C;   /* body copy on light — 7.8:1 on the darkest band */
-  --muted:     #626D7D;   /* meta, captions — 4.6:1 on the darkest band */
+  --ink:    #0D0D0D;   /* headings on light — 17.4:1 on the darkest band */
+  --body:   #3D3D3D;   /* body copy — 9.7:1 on the darkest band */
+  --muted:  #5F5F5F;   /* meta, captions — 5.7:1 on the darkest band */
 
-  --on-dark:        #F7F4EE;
-  --on-dark-muted:  #A9B4C6;   /* 5.9:1 on --navy-900 */
+  --on-dark:       #F2F2F2;   /* 17.4:1 on --dark */
+  /* On a gradient band the grey muted tone collapses to 3.6:1 at the red end,
+     so gradient sections use this warm tint instead (5.9:1 at the worst point). */
+  --on-grad-muted: #F6DDDF;
+  --on-dark-muted: #B3B3B3;   /*  9.3:1 on --dark */
 
   /* ---- Lines ------------------------------------------------------------ */
-  --line:      rgba(11, 31, 58, 0.12);
-  --line-soft: rgba(11, 31, 58, 0.07);
-  --line-dark: rgba(247, 244, 238, 0.14);
+  --line:      rgba(13, 13, 13, 0.12);
+  --line-soft: rgba(13, 13, 13, 0.07);
+  --line-dark: rgba(242, 242, 242, 0.16);
 
   /* ---- Type -------------------------------------------------------------
-     Two families, no serif. Outfit is a geometric sans with a wide weight
-     range — it carries headings at display sizes without decoration. Inter
-     handles body and UI, where its taller x-height reads better at 15-16px.
-     Labels are Inter uppercase with wide tracking rather than a third family:
-     fewer fonts, faster load, cleaner page. */
+     Outfit is a geometric sans with a wide weight range — it carries headings
+     at display sizes without decoration. Inter handles body and UI, where its
+     taller x-height reads better at 15-16px. Labels are Inter uppercase with
+     wide tracking rather than a third family. */
   --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-label:   'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -72,7 +104,7 @@
   --tr-display:  -0.025em;
   --tr-eyebrow:  0.14em;
 
-  /* ---- Space (marketing page = spacious, --density 3) ------------------- */
+  /* ---- Space (marketing page = spacious) -------------------------------- */
   --space-1:  4px;
   --space-2:  8px;
   --space-3:  16px;
@@ -92,19 +124,56 @@
 
   --container:  1240px;
   --measure:    68ch;    /* max line length for lead paragraphs */
-  --header-h:   76px;
+  --header-h:   96px;    /* main bar at rest — sized to the larger logo */
+  --header-h-stuck: 68px;
 
   /* ---- Elevation — restrained; this design leans on hairlines ---------- */
-  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.05);
-  --shadow-md: 0 6px 24px rgba(11, 31, 58, 0.08);
-  --shadow-lg: 0 18px 48px rgba(11, 31, 58, 0.12);
+  --shadow-sm: 0 1px 2px rgba(13, 13, 13, 0.05);
+  --shadow-md: 0 6px 24px rgba(13, 13, 13, 0.09);
+  --shadow-lg: 0 18px 48px rgba(13, 13, 13, 0.14);
 
   /* ---- Motion ----------------------------------------------------------- */
   --ease:    cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --t-fast:  160ms;
   --t-base:  280ms;
   --t-slow:  560ms;
   --reveal-y: 18px;
 
+  /* Text selection. The default paints the brand colour, which reads as a
+     black smear on a dark page; blue is the conventional selection cue and
+     is the one colour not already carrying brand meaning here. */
+  --sel-bg:  #1D4ED8;
+  --sel-ink: #FFFFFF;
+
   --z-header: 100;
 }
+
+/* ==========================================================================
+   Identity scopes — the only thing that changes is where --accent points.
+   ========================================================================== */
+.id-marketing {
+  --accent:         var(--mk-900);
+  --accent-strong:  var(--mk-900);
+  --accent-on-dark: #FFFFFF;
+  --accent-tint:    rgba(13, 13, 13, 0.06);
+  --accent-line:    rgba(13, 13, 13, 0.16);
+}
+
+.id-publishing {
+  --accent:         var(--pb-600);
+  --accent-strong:  var(--pb-700);
+  --accent-on-dark: var(--pb-400);
+  --accent-tint:    rgba(166, 23, 35, 0.08);
+  --accent-line:    rgba(166, 23, 35, 0.24);
+}
+
+/* On a charcoal ground the light red is the readable one; the charcoal
+   identity switches to plain white because charcoal-on-charcoal is nothing. */
+.section--dark.id-publishing, .section--dark .id-publishing {
+  --accent: var(--pb-400); --accent-tint: rgba(220, 87, 98, 0.14);
+}
+.section--dark.id-marketing, .section--dark .id-marketing {
+  --accent: #FFFFFF; --accent-tint: rgba(242, 242, 242, 0.10);
+}
+.section--dark               { --accent-line: rgba(242, 242, 242, 0.18); }

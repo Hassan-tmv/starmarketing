@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import logo from '../assets/img/logo.png';
 import { site, footer as d } from '../data/site.js';
 ---
 <footer class="ftr on-dark">
@@ -7,11 +9,7 @@ import { site, footer as d } from '../data/site.js';
     <div class="row g-5">
       <div class="col-12 col-lg-4">
         <a class="brand" href="/" aria-label={`${site.name} — home`}>
-          <span class="brand__mark" aria-hidden="true">07</span>
-          <span class="brand__text">
-            <span class="brand__name">Star Marketing</span>
-            <span class="brand__sub">Digital &amp; Publishing</span>
-          </span>
+          <Image class="brand__logo" src={logo} alt={site.name} loading="lazy" />
         </a>
         <p class="ftr__blurb">{d.blurb}</p>
       </div>

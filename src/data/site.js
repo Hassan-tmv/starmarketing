@@ -5,6 +5,15 @@
  * text and icon names, which are presentation concerns.
  */
 
+/* Artwork used by the looped sections is imported here and set straight onto
+ * the `art` key, so each entry already carries a real ImageMetadata object.
+ * `<Image src={item.art} />` then works with no lookup helper in between. */
+import growTheNumbers from '../assets/img/Grow the numbers.png';
+import bindTheStory from '../assets/img/Bind the story.png';
+import caseSeo from '../assets/img/case-seo.svg';
+import caseWeb from '../assets/img/case-web.svg';
+import caseBook from '../assets/img/case-book.svg';
+
 export const site = {
   name: '07 Star Marketing',
   tagline: 'Digital Marketing & Book Publishing',
@@ -90,14 +99,66 @@ export const split = {
   ],
 };
 
+/* ---- Section 01b: the two alternating service panels ---------------------
+   Marketing runs first: it is the priority service. Each panel names its own
+   identity, which is what drives its colour, its ground and which side the
+   image sits on. `flip: true` puts the image on the left. */
+export const duo = [
+  {
+    id: 'for-businesses',
+    identity: 'marketing',
+    eyebrow: 'For Businesses',
+    title: 'Grow the numbers.',
+    /* the word that takes the identity colour */
+    accent: 'numbers.',
+    text:
+      'SEO, paid media, social, content, web, and automation; built around measurable revenue, not vanity metrics.',
+    points: [
+      'Search Engine Optimization',
+      'PPC & Paid Advertising',
+      'Social Media Marketing',
+      'Content & Creative',
+      'Web Design & Development',
+      'Email & Automation',
+    ],
+    cta: { label: 'Explore digital marketing', href: '#digital-marketing' },
+    meta: '6 disciplines · SEO to CRO',
+    art: growTheNumbers,
+    alt: 'A team working through a campaign plan together around a table.',
+    flip: true,   /* image left, content right */
+  },
+  {
+    id: 'for-authors',
+    identity: 'publishing',
+    eyebrow: 'For Authors',
+    title: 'Bind the story.',
+    accent: 'story.',
+    text:
+      'Ghostwriting, editing, cover design, formatting, and distribution; everything between a manuscript and a bookshelf.',
+    points: [
+      'Writing & Ghostwriting',
+      'Editing & Manuscript Development',
+      'Cover & Interior Design',
+      'Formatting & Production',
+      'Publishing & Distribution',
+      'Book Marketing',
+    ],
+    cta: { label: 'Explore publishing services', href: '#book-publishing' },
+    meta: '6 disciplines · Manuscript to market',
+    art: bindTheStory,
+    alt: 'An open notebook and pen on a clean desk, ready for a first draft.',
+    flip: false,  /* content left, image right */
+  },
+];
+
 /* ---- Section 01 / Task 03 + 04: Trust ----------------------------------- */
 export const trust = {
   rating: 'Rated by the businesses and authors we work with',
   stats: [
-    { value: '120+', label: 'Client campaigns' },
-    { value: '340+', label: 'Books published' },
-    { value: '12 yrs', label: 'Combined studio experience' },
-    { value: '4.9/5', label: 'Average client rating' },
+    { value: '120+',   label: 'Client campaigns',            icon: 'megaphone' },
+    { value: '340+',   label: 'Books published',             icon: 'book-open' },
+    { value: '12 yrs', label: 'Combined studio experience',  icon: 'award' },
+    { value: '4.9/5',  label: 'Average client rating',       icon: 'star' },
   ],
   badgeTitle: 'Trusted by Growth-Focused Brands & Established Authors Across the US',
   badges: [
@@ -385,21 +446,21 @@ export const portfolio = {
       kicker: 'Digital Marketing',
       title: 'SEO Growth Campaign',
       text: "Present the client's challenge, strategy, execution and measurable results here.",
-      art: 'case-seo',
+      art: caseSeo,
       alt: 'Abstract chart showing organic search growth over time',
     },
     {
       kicker: 'Web & CRO',
       title: 'Conversion-Focused Website',
       text: 'Highlight the user experience improvements and conversion impact.',
-      art: 'case-web',
+      art: caseWeb,
       alt: 'Abstract wireframe of a conversion-focused landing page',
     },
     {
       kicker: 'Book Publishing',
       title: 'Author-to-Market Publishing Project',
       text: 'Show the path from manuscript development to publication, marketing and distribution.',
-      art: 'case-book',
+      art: caseBook,
       alt: 'Abstract illustration of a book cover and interior spread',
     },
   ],

@@ -12,17 +12,19 @@ import { testimonials as d } from '../data/site.js';
 
     <div class="row g-4" data-reveal-group data-reveal-step="120">
       {d.items.map((t) => (
-        <div class="col-12 col-lg-6 d-flex">
-          <figure class="quote m-0" data-reveal>
-            <span class="quote__mark"><Icon name="quote" /></span>
-            <blockquote class="quote__text m-0"><p>{t.quote}</p></blockquote>
-            <figcaption class="quote__foot">
-              <span>
-                <span class="quote__name">{t.name}</span>
-                <span class="quote__role d-block">{t.role}</span>
-              </span>
-              <span class="quote__tag">{t.tag}</span>
-            </figcaption>
+        <div class="col-12 col-lg-6">
+          <figure class="card card-brand quote h-100 m-0" data-reveal>
+            <div class="card-body d-flex flex-column p-4 p-lg-5">
+              <span class="quote__mark"><Icon name="quote" /></span>
+              <blockquote class="quote__text m-0"><p class="mb-0">{t.quote}</p></blockquote>
+              <figcaption class="quote__foot mt-auto pt-5">
+                <span>
+                  <span class="quote__name">{t.name}</span>
+                  <span class="quote__role d-block">{t.role}</span>
+                </span>
+                <span class="badge quote__tag">{t.tag}</span>
+              </figcaption>
+            </div>
           </figure>
         </div>
       ))}
