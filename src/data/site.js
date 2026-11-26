@@ -602,7 +602,7 @@ export const footer = {
   ],
   copyright: '© 2026 07 Star Marketing. All Rights Reserved.',
   legal: [
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms & Conditions', href: '#' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Terms & Conditions', href: '/terms-and-conditions' },
   ],
 };

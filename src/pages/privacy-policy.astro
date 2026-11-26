@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LegalDoc from '../components/LegalDoc.astro';
+import { site } from '../data/site.js';
+import { privacy } from '../data/legal/privacy.js';
+---
+<Base
+  title={`Privacy Policy | ${site.name}`}
+  description="How 7 Star Marketing Inc. collects, uses, shares, and protects personal information."
+  canonical={`${site.canonical}privacy-policy`}
+>
+  <Header />
+  <main id="main">
+    <LegalDoc doc={privacy} eyebrow="Legal" />
+  </main>
+  <Footer />
+</Base>

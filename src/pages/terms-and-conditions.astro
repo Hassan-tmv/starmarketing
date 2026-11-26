@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LegalDoc from '../components/LegalDoc.astro';
+import { site } from '../data/site.js';
+import { terms } from '../data/legal/terms.js';
+---
+<Base
+  title={`Terms & Conditions | ${site.name}`}
+  description="The Master Terms and Conditions that apply to every service 7 Star Marketing Inc. provides."
+  canonical={`${site.canonical}terms-and-conditions`}
+>
+  <Header />
+  <main id="main">
+    <LegalDoc doc={terms} eyebrow="Legal" />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,89 @@
+---
+/**
+ * Long-form legal document (Privacy Policy, Terms & Conditions).
+ * Copy lives in src/data/legal/*.js, generated from the client's .docx files.
+ * Layout: title band, then a sticky table of contents beside the article on
+ * desktop; on mobile the contents collapse into a native <details>.
+ */
+interface Block {
+  t: 'p' | 'h3' | 'note' | 'list' | 'table';
+  text?: string; lead?: string; id?: string; strong?: boolean;
+  items?: { mark: string; lead?: string; text: string }[];
+  head?: string[]; rows?: string[][];
+}
+interface Doc { title: string; intro: Block[]; sections: { id: string; title: string; blocks: Block[] }[]; }
+interface Props { doc: Doc; eyebrow: string; updated?: string; }
+const { doc, eyebrow, updated } = Astro.props;
+
+// Lead-in runs were bold in the source; keep the punctuation that follows them tight.
+const gap = (rest = '') => (/^[,.;:]/.test(rest) ? '' : ' ');
+const lines = (s = '') => s.split('\n');
+---
+<section class="section section--band legal-hero">
+  <div class="container">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 class="h-hero legal-hero__title">{doc.title}</h1>
+    <p class="legal-hero__meta">
+      7 Star Marketing Inc.{updated && <> · Last updated {updated}</>}
+    </p>
+  </div>
+</section>
+
+<section class="section section--white legal">
+  <div class="container">
+    <div class="row g-5">
+      <aside class="col-12 col-lg-4 col-xl-3">
+        <nav class="legal-toc" aria-label="On this page">
+          <details class="legal-toc__details" open>
+            <summary class="legal-toc__title">On this page</summary>
+            <ol class="legal-toc__list">
+              {doc.sections.map((s) => <li><a href={`#${s.id}`}>{s.title.replace(/^\d+\.\s*/, '')}</a></li>)}
+            </ol>
+          </details>
+        </nav>
+      </aside>
+
+      <article class="col-12 col-lg-8 col-xl-9 legal__body">
+        {doc.intro.map((b) =>
+          b.t === 'note'
+            ? <p class="legal__note"><strong>{b.lead}</strong>{gap(b.text)}{b.text}</p>
+            : <p class="legal__intro">{b.text}</p>
+        )}
+
+        {doc.sections.map((s) => (
+          <section class="legal__section" id={s.id} aria-labelledby={`${s.id}-h`}>
+            <h2 class="legal__h2" id={`${s.id}-h`}>{s.title}</h2>
+            {s.blocks.map((b) => {
+              if (b.t === 'h3') return <h3 class="legal__h3" id={b.id}>{b.text}</h3>;
+              if (b.t === 'note') return <p class="legal__note"><strong>{b.lead}</strong>{gap(b.text)}{b.text}</p>;
+              if (b.t === 'list') return (
+                <ol class="legal__list">
+                  {b.items!.map((it) => (
+                    <li data-mark={`(${it.mark})`}>
+                      {it.lead ? <><strong>{it.lead}</strong>{gap(it.text)}{it.text}</> : it.text}
+                    </li>
+                  ))}
+                </ol>
+              );
+              if (b.t === 'table') return (
+                <div class="table-responsive legal__table">
+                  <table class="table align-top mb-0">
+                    <thead><tr>{b.head!.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                    <tbody>
+                      {b.rows!.map((r) => <tr>{r.map((c, n) => n === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}
+                    </tbody>
+                  </table>
+                </div>
+              );
+              return (
+                <p class:list={['legal__p', { 'legal__p--strong': b.strong }]}>
+                  {lines(b.text).map((l, n) => <>{n > 0 && <br />}{l}</>)}
+                </p>
+              );
+            })}
+          </section>
+        ))}
+      </article>
+    </div>
+  </div>
+</section>
