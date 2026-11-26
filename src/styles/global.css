@@ -358,6 +358,9 @@ h1, h2, h3, h4 { color: var(--ink); }
   /* z-index comes from Bootstrap .sticky-top (1020) — do not lower it. */
 }
 .hdr.is-stuck { box-shadow: 0 2px 22px rgba(13, 13, 13, 0.10); }
+/* header.js measures the shrunk height with transitions off, so the probe
+   reads final sizes and never plays an animation. */
+.hdr.no-anim, .hdr.no-anim * { transition: none !important; }
 
 .hdr__top {
   background: var(--mk-900); color: var(--on-dark-muted);

@@ -14,15 +14,36 @@ export function initHeader() {
 
   let ticking = false;
 
+  /* The header is sticky, so it takes up space in the page. When it shrinks,
+     everything below moves up by `drop` px and the browser's scroll anchoring
+     pulls scrollY down by the same amount (and back up when it grows). If the
+     hysteresis gap is smaller than `drop`, that shift alone re-crosses the
+     opposite threshold and the header flaps open/closed on every frame.
+     So the shrink threshold sits `drop` px above the un-shrink one, plus a
+     margin. `drop` is measured, because it differs per breakpoint. */
+  const RELEASE = 24;
+  const MARGIN = 40;
+  let drop = 0;
+
+  const measure = () => {
+    const stuck = hdr.classList.contains('is-stuck');
+    hdr.classList.add('no-anim');
+    hdr.classList.remove('is-stuck');
+    const rest = hdr.offsetHeight;
+    hdr.classList.add('is-stuck');
+    drop = Math.max(0, rest - hdr.offsetHeight);
+    hdr.classList.toggle('is-stuck', stuck);
+    void hdr.offsetHeight; // commit the restored state before animations return
+    hdr.classList.remove('no-anim');
+  };
+
   const update = () => {
     ticking = false;
     const y = scrollY;
 
-    // Shrunk state only — the header never slides away. Hysteresis: it takes
-    // 56px to shrink but drops back below 24px, so a wheel nudge parked near
-    // the threshold cannot toggle the class every frame (that was the flicker).
-    if (!hdr.classList.contains('is-stuck') && y > 56) hdr.classList.add('is-stuck');
-    else if (hdr.classList.contains('is-stuck') && y < 24) hdr.classList.remove('is-stuck');
+    // Shrunk state only — the header never slides away.
+    if (!hdr.classList.contains('is-stuck') && y > RELEASE + drop + MARGIN) hdr.classList.add('is-stuck');
+    else if (hdr.classList.contains('is-stuck') && y < RELEASE) hdr.classList.remove('is-stuck');
 
     if (progress) {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -36,8 +57,15 @@ export function initHeader() {
     requestAnimationFrame(update);
   };
 
+  measure();
   update();
   addEventListener('scroll', onScroll, { passive: true });
+
+  let resizeT;
+  addEventListener('resize', () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => { measure(); onScroll(); }, 150);
+  });
 
   /* ---- Mobile drawer --------------------------------------------------- */
   const toggle = hdr.querySelector('.nav-toggle');
