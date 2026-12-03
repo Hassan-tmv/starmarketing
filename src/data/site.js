@@ -618,6 +618,11 @@ export const consult = {
 export const footer = {
   blurb:
     'Digital marketing and professional book publishing solutions designed to help businesses, brands, entrepreneurs and authors grow their visibility and reach their audiences.',
+  social: [
+    { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/07starmarketing' },
+    { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/07starmarketing' },
+    { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/07-star-marketing' },
+  ],
   columns: [
     {
       title: 'Digital Marketing',

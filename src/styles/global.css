@@ -896,6 +896,14 @@ h1, h2, h3, h4 { color: var(--ink); }
 .ftr { background: var(--mk-900); padding-top: var(--section-y); }
 .ftr .brand__logo { height: 96px; }
 .ftr__blurb { margin-top: var(--space-4); font-size: var(--fs-meta); color: var(--on-dark-muted); max-width: 42ch; }
+.ftr__social { display: flex; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.ftr__social a {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--on-dark-muted); color: var(--on-dark-muted);
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.ftr__social a:hover, .ftr__social a:focus-visible { color: var(--on-dark); background-color: var(--pb-600); border-color: var(--pb-600); }
+.ftr__social .icon { width: 18px; height: 18px; }
 .ftr__title {
   font-family: var(--font-label); font-size: var(--fs-eyebrow);
   letter-spacing: var(--tr-eyebrow); text-transform: uppercase;

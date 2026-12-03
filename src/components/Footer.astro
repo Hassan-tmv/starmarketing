@@ -12,6 +12,15 @@ import { site, footer as d } from '../data/site.js';
           <Image class="brand__logo" src={logo} alt={site.name} loading="lazy" />
         </a>
         <p class="ftr__blurb">{d.blurb}</p>
+        <ul class="ftr__social">
+          {d.social.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on ${s.label}`}>
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {d.columns.map((col) => (
