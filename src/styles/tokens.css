@@ -124,8 +124,8 @@
 
   --container:  1240px;
   --measure:    68ch;    /* max line length for lead paragraphs */
-  --header-h:   96px;    /* main bar at rest — sized to the larger logo */
-  --header-h-stuck: 68px;
+  --header-h:   112px;   /* whole header at rest (utility bar + main bar); header.js writes the measured value to --hdr-h */
+  --header-h-stuck: 60px;
 
   /* ---- Elevation — restrained; this design leans on hairlines ---------- */
   --shadow-sm: 0 1px 2px rgba(13, 13, 13, 0.05);

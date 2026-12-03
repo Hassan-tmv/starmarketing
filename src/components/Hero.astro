@@ -10,7 +10,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import heroBanner from '../assets/img/hero-banner.webp';
-import { hero, split } from '../data/site.js';
+import { hero, split, consult } from '../data/site.js';
 ---
 <section class="hero position-relative overflow-hidden">
   <div class="hero__art" aria-hidden="true">
@@ -24,7 +24,7 @@ import { hero, split } from '../data/site.js';
 
   <div class="container position-relative hero__in">
     <div class="row">
-      <div class="col-12 col-lg-6">
+      <div class="col-12 col-lg-7 col-xl-6">
         <div class="hero__copy" data-reveal>
           <span class="eyebrow eyebrow--onDark">{hero.eyebrow}</span>
 
@@ -36,8 +36,9 @@ import { hero, split } from '../data/site.js';
 
           <p class="lead hero__lead">{hero.text}</p>
 
-          <div class="d-flex flex-wrap gap-3 mt-4">
-            <a class="btn btn-light-brand" href={hero.cta.href}>
+          <div class="hero__actions d-flex flex-wrap gap-3">
+            <a class="btn btn-light-brand" href={hero.cta.href}
+               data-bs-toggle="modal" data-bs-target={`#${consult.id}`} data-track="marketing">
               {hero.cta.label} <Icon name="arrow-right" />
             </a>
             <a class="btn btn-ghost-light" href="#book-publishing">
@@ -45,7 +46,7 @@ import { hero, split } from '../data/site.js';
             </a>
           </div>
 
-          <ul class="hero__strip list-unstyled d-flex flex-wrap mb-0">
+          <ul class="hero__strip list-unstyled mb-0">
             {split.strip.map((s) => <li>{s}</li>)}
           </ul>
         </div>

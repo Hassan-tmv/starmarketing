@@ -1,0 +1,92 @@
+---
+/**
+ * Free audit & consultation popup. A Bootstrap modal (its bundle handles the
+ * focus trap, Esc, backdrop and scroll lock). Any link with
+ * data-bs-toggle="modal" data-bs-target="#consult-modal" opens it; an optional
+ * data-track on that link preselects the service (see modules/consult.js).
+ *
+ * The form carries .id-marketing / .id-publishing, so choosing the publishing
+ * track recolours the whole form red the same way a section identity does.
+ */
+import Icon from './Icon.astro';
+import Heading from './Heading.astro';
+import { consult as d } from '../data/site.js';
+
+const f = d.fields;
+---
+<div class="modal fade consult" id={d.id} tabindex="-1" aria-labelledby={`${d.id}-title`} aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl modal-fullscreen-sm-down">
+    <div class="modal-content consult__content">
+      <button type="button" class="consult__close" data-bs-dismiss="modal" aria-label="Close">
+        <Icon name="x" />
+      </button>
+
+      <div class="modal-body p-0">
+        <div class="row g-0">
+          <div class="col-12 col-lg-5 consult__intro on-dark">
+            <span class="eyebrow eyebrow--onDark">{d.eyebrow}</span>
+            <Heading as="h2" class="h-sec consult__title" id={`${d.id}-title`} text={d.title} accent={d.accent} />
+            <p class="consult__text">
+              {d.text.map((t) => typeof t === 'string' ? t : <strong>{t.strong}</strong>)}
+            </p>
+            <ul class="consult__points">
+              {d.points.map((p) => <li><Icon name="check" />{p}</li>)}
+            </ul>
+          </div>
+
+          <div class="col-12 col-lg-7 consult__formcol">
+            <form class="consult__form id-marketing" data-consult-form data-endpoint={d.endpoint} novalidate>
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <label class="consult__label" for="cf-name">{f.name.label} <span aria-hidden="true">*</span></label>
+                  <input class="form-control consult__input" id="cf-name" name="name" type="text"
+                    autocomplete="name" required placeholder={f.name.placeholder} aria-describedby="cf-name-err" />
+                  <div class="invalid-feedback" id="cf-name-err">{f.name.error}</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label class="consult__label" for="cf-email">{f.email.label} <span aria-hidden="true">*</span></label>
+                  <input class="form-control consult__input" id="cf-email" name="email" type="email"
+                    autocomplete="email" inputmode="email" required placeholder={f.email.placeholder} aria-describedby="cf-email-err" />
+                  <div class="invalid-feedback" id="cf-email-err">{f.email.error}</div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <label class="consult__label" for="cf-track">{f.track.label} <span aria-hidden="true">*</span></label>
+                  <select class="form-select consult__input" id="cf-track" name="track" required>
+                    {f.track.options.map((o) => <option value={o.value}>{o.label}</option>)}
+                  </select>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label class="consult__label" for="cf-project">{f.project.label}</label>
+                  <input class="form-control consult__input" id="cf-project" name="project" type="text"
+                    placeholder={f.project.placeholder} />
+                </div>
+
+                <div class="col-12">
+                  <label class="consult__label" for="cf-goals">{f.goals.label} <span aria-hidden="true">*</span></label>
+                  <textarea class="form-control consult__input" id="cf-goals" name="goals" rows="3" required
+                    placeholder={f.goals.placeholder} aria-describedby="cf-goals-err"></textarea>
+                  <div class="invalid-feedback" id="cf-goals-err">{f.goals.error}</div>
+                </div>
+
+                <div class="col-12">
+                  <p class="consult__fail" data-consult-fail role="alert" hidden>{d.failure}</p>
+                  <button class="btn btn-brand consult__submit w-100" type="submit" data-label={d.submit} data-sending={d.sending}>
+                    <span data-consult-label>{d.submit}</span> <Icon name="send" />
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="consult__done" data-consult-done hidden tabindex="-1">
+              <span class="consult__done-icon"><Icon name="check-circle" /></span>
+              <h3 class="consult__done-title">{d.success.title}</h3>
+              <p class="consult__done-text" data-consult-done-text data-template={d.success.text}></p>
+              <button type="button" class="btn btn-brand" data-bs-dismiss="modal">{d.success.close}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

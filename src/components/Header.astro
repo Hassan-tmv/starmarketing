@@ -10,13 +10,13 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '../assets/img/logo.png';
-import { site, nav } from '../data/site.js';
+import { site, nav, consult } from '../data/site.js';
 ---
 <header class="hdr sticky-top" id="top" data-header>
   {/* Utility bar — collapses away once the page scrolls. */}
   <div class="hdr__top d-none d-sm-block">
     <div class="container">
-      <div class="d-flex align-items-center justify-content-between gap-3 py-2">
+      <div class="d-flex align-items-center justify-content-between gap-3 py-1">
         <p class="hdr__tag mb-0 d-none d-lg-block">
           Digital marketing &amp; book publishing — serving clients across the USA
         </p>
@@ -44,7 +44,7 @@ import { site, nav } from '../data/site.js';
       </a>
 
       <button
-        class="navbar-toggler border-0 p-0"
+        class="navbar-toggler collapsed border-0 p-0"
         type="button"
         data-bs-toggle="collapse"
         data-bs-target="#site-nav"
@@ -88,7 +88,8 @@ import { site, nav } from '../data/site.js';
           ))}
         </ul>
 
-        <a class="btn btn-brand btn-sm-brand ms-xl-3 mt-3 mt-xl-0" href="#final-cta">
+        <a class="btn btn-brand btn-sm-brand ms-xl-3 mt-3 mt-xl-0" href="#final-cta"
+           data-bs-toggle="modal" data-bs-target={`#${consult.id}`}>
           Get a free consult <Icon name="arrow-right" />
         </a>
       </div>

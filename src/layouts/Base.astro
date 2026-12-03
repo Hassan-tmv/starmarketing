@@ -2,6 +2,7 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../styles/global.css';
 import { site } from '../data/site.js';
+import ConsultModal from '../components/ConsultModal.astro';
 
 interface Props { title?: string; description?: string; canonical?: string; }
 const {
@@ -40,6 +41,8 @@ const {
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <slot />
+  {/* Consultation popup — every consult CTA on every page opens this one. */}
+  <ConsultModal />
   {/* Bootstrap's own bundle drives the navbar collapse, dropdowns, tabs and
       accordion — no hand-written equivalents. */}
   <script>

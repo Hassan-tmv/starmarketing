@@ -32,6 +32,8 @@ export function initHeader() {
     const rest = hdr.offsetHeight;
     hdr.classList.add('is-stuck');
     drop = Math.max(0, rest - hdr.offsetHeight);
+    // The hero sizes itself to "one screen minus the header", so it needs the real resting height.
+    document.documentElement.style.setProperty('--hdr-h', `${rest}px`);
     hdr.classList.toggle('is-stuck', stuck);
     void hdr.offsetHeight; // commit the restored state before animations return
     hdr.classList.remove('no-anim');

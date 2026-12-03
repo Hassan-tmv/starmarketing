@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { finalCta as d } from '../data/site.js';
+import { finalCta as d, consult } from '../data/site.js';
 ---
 <section class="section section--dark on-dark" id={d.id}>
   <div class="container">
@@ -11,7 +11,10 @@ import { finalCta as d } from '../data/site.js';
             <span class="endcta__side">{p.side}</span>
             <h2 class="endcta__title">{p.title}</h2>
             <p class="endcta__text">{p.text}</p>
-            <a class={`btn ${n === 0 ? 'btn-brand' : 'btn-red'}`} href={p.cta.href}>{p.cta.label} <Icon name="arrow-right" /></a>
+            <a class={`btn ${n === 0 ? 'btn-brand' : 'btn-red'}`} href={p.cta.href}
+               data-bs-toggle="modal" data-bs-target={`#${consult.id}`} data-track={p.cta.track}>
+              {p.cta.label} <Icon name="arrow-right" />
+            </a>
           </div>
         </div>
       ))}

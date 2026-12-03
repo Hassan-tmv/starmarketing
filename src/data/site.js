@@ -551,15 +551,67 @@ export const finalCta = {
       side: 'For businesses',
       title: 'Get a free digital marketing audit.',
       text: "We'll show you exactly where your traffic, ads, and conversions stand — no obligation.",
-      cta: { label: 'Request my audit', href: '#final-cta' },
+      cta: { label: 'Request my audit', href: '#final-cta', track: 'marketing' },
     },
     {
       side: 'For Authors',
       title: 'Get a free publishing consultation.',
       text: "Tell us about your manuscript and goals — we'll map out the path from draft to bookshelf.",
-      cta: { label: 'Book my consultation', href: '#final-cta' },
+      cta: { label: 'Book my consultation', href: '#final-cta', track: 'publishing' },
     },
   ],
+};
+
+/* ---- Consultation popup -------------------------------------------------
+   Opened by every consult CTA (header, hero, final CTA). A CTA's `track`
+   preselects the matching option. `endpoint` is where the form POSTs; while
+   it is empty the form validates and confirms in the browser only, the same
+   as the DWG build. */
+export const consult = {
+  id: 'consult-modal',
+  endpoint: '',
+  eyebrow: 'Free Audit & Consultation',
+  title: 'Claim Your Custom Roadmap',
+  accent: 'Custom Roadmap',
+  /* `strong` runs are bolded inside the sentence. */
+  text: [
+    'Whether you want a ',
+    { strong: 'Digital Marketing & Funnel Audit' },
+    ' for your US business or a ',
+    { strong: 'Publishing & Launch Consultation' },
+    ' for your book, share a few details below.',
+  ],
+  points: [
+    'Actionable growth or manuscript feedback',
+    'Clear scope, timeline & next steps',
+    'No high-pressure sales scripts',
+  ],
+  fields: {
+    name:  { label: 'Full name', placeholder: 'Jordan Taylor', error: 'Enter your full name.' },
+    email: { label: 'Work or author email', placeholder: 'jordan@company.com', error: 'Enter a valid email address, like name@company.com.' },
+    track: {
+      label: 'I am looking for',
+      options: [
+        { value: 'marketing',  label: 'Business: Digital Marketing Audit' },
+        { value: 'publishing', label: 'Author: Book Publishing Consultation' },
+        { value: 'both',       label: 'Both: Book Publishing & Marketing' },
+      ],
+    },
+    project: { label: 'Website URL or book working title', placeholder: 'https://yourbrand.com or book idea' },
+    goals: {
+      label: 'Goals & timeline',
+      placeholder: 'Share your target US market, lead/revenue goals, or manuscript stage and target launch window…',
+      error: 'Tell us your goals and timeline so we can prepare.',
+    },
+  },
+  submit: 'Submit Audit & Consultation Request',
+  sending: 'Sending…',
+  success: {
+    title: 'Request received',
+    text: 'Thanks, {name}. Our 07 Star Marketing team will follow up shortly about your {track}.',
+    close: 'Close',
+  },
+  failure: 'We couldn’t send your request. Check your connection and try again, or email us directly.',
 };
 
 /* ---- Section 14: Footer ------------------------------------------------- */

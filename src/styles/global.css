@@ -382,7 +382,8 @@ h1, h2, h3, h4 { color: var(--ink); }
 
 /* Padding, not height. Shrinking just tightens the padding. */
 .hdr__main {
-  --bs-navbar-padding-y: var(--space-4);
+  /* Tightened at the client's request: the bar read too tall. */
+  --bs-navbar-padding-y: 10px;
   --bs-navbar-padding-x: 0;
   --bs-navbar-color: var(--ink);
   --bs-navbar-hover-color: var(--pb-600);
@@ -390,17 +391,17 @@ h1, h2, h3, h4 { color: var(--ink); }
   --bs-navbar-brand-padding-y: 0;
   transition: padding var(--t-base) var(--ease);
 }
-.hdr.is-stuck .hdr__main { --bs-navbar-padding-y: var(--space-2); }
+.hdr.is-stuck .hdr__main { --bs-navbar-padding-y: 6px; }
 
 .brand__logo {
-  width: auto; height: 76px;
+  width: auto; height: 60px;
   transition: height var(--t-base) var(--ease), transform var(--t-base) var(--ease);
 }
-.hdr.is-stuck .brand__logo { height: 52px; }
-/* 76px is right on desktop but eats a phone screen; the mark still reads big. */
+.hdr.is-stuck .brand__logo { height: 46px; }
+/* Smaller still on phones; the mark still reads big. */
 @media (max-width: 575.98px) {
-  .brand__logo { height: 58px; }
-  .hdr.is-stuck .brand__logo { height: 44px; }
+  .brand__logo { height: 48px; }
+  .hdr.is-stuck .brand__logo { height: 40px; }
   .ftr .brand__logo { height: 76px; }
 }
 .navbar-brand:hover .brand__logo { transform: scale(1.04); }
@@ -497,11 +498,18 @@ h1, h2, h3, h4 { color: var(--ink); }
 /* ==========================================================================
    01 · Hero — copy left, supplied banner artwork holding the right side
    ========================================================================== */
+/* The whole hero fits one screen on every device: it fills the viewport left
+   under the header (--hdr-h is measured by header.js) and its padding and type
+   scale with viewport HEIGHT, so a short laptop screen trims the top and
+   bottom space instead of pushing the buttons below the fold. */
 .hero {
   background: var(--mk-900);
-  padding-block: clamp(56px, 8vw, 128px);
+  padding-block: clamp(20px, 5vh, 80px);
   isolation: isolate;
+  min-height: calc(100svh - var(--hdr-h, var(--header-h)));
+  display: flex; align-items: center;
 }
+.hero__in { width: 100%; }
 
 /* The artwork occupies the right side only, so the copy column never sits on
    top of the figure in it. Its own black left edge is what lets it meet the
@@ -530,7 +538,6 @@ h1, h2, h3, h4 { color: var(--ink); }
   );
 }
 
-@media (min-width: 992px) { .hero { min-height: 660px; display: flex; align-items: center; } }
 
 /* Below lg the copy sits over the whole illustration, so the wash goes flat. */
 @media (max-width: 991.98px) {
@@ -540,14 +547,26 @@ h1, h2, h3, h4 { color: var(--ink); }
   .hero__art img { object-position: 72% center; }
 }
 
-.hero__title { color: var(--white); max-width: 13ch; }
+.hero__title {
+  /* 18ch sets it as three lines: business, brand, book. */
+  color: var(--white); max-width: 18ch;
+  /* Capped by viewport height too, so a short screen shrinks the headline. */
+  font-size: min(var(--fs-h1), 6.6vh);
+}
 .hero__title .t-mk { color: var(--white); }
 .hero__title .t-pb { color: var(--pb-400); }
-.hero__lead { margin-top: var(--space-5); color: rgba(242, 242, 242, 0.86); max-width: 46ch; }
+.hero__lead {
+  margin-top: clamp(12px, 2.6vh, var(--space-5));
+  color: rgba(242, 242, 242, 0.86); max-width: 54ch;
+  font-size: min(var(--fs-lead), 2.3vh + 0.45rem);
+}
+.hero .eyebrow { margin-bottom: clamp(8px, 1.8vh, var(--space-4)); }
+.hero__actions { margin-top: clamp(16px, 3.2vh, var(--space-5)); }
 
 .hero__strip {
-  margin-top: var(--space-7); padding-top: var(--space-5);
+  margin-top: clamp(16px, 4.4vh, var(--space-7)); padding-top: clamp(12px, 2.6vh, var(--space-5));
   border-top: 1px solid var(--line-dark);
+  display: flex; flex-wrap: wrap;
   gap: var(--space-3) var(--space-5);
 }
 .hero__strip li {
@@ -557,6 +576,22 @@ h1, h2, h3, h4 { color: var(--ink); }
 }
 .hero__strip li::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--pb-400); }
 .hero__strip li:last-child::after { display: none; }
+
+/* Fit-to-screen trims, smallest cost first. The strip repeats the headline's
+   three promises, so it is the first thing to go when the screen is short. */
+@media (max-height: 880px), (max-width: 575.98px) {
+  .hero__strip { display: none; }
+}
+@media (max-width: 575.98px) {
+  .hero__title { font-size: min(var(--fs-h1), 5.6vh); }
+  .hero__lead { font-size: var(--fs-sm); line-height: 1.55; }
+  .hero__actions .btn { --bs-btn-padding-y: 0.7rem; --bs-btn-padding-x: 1.1rem; width: 100%; }
+}
+/* Short phones (e.g. 360×640): one more notch down so the CTAs stay in view. */
+@media (max-width: 575.98px) and (max-height: 700px) {
+  .hero__title { font-size: 5vh; }
+  .hero__lead { font-size: var(--fs-meta); line-height: 1.5; }
+}
 
 /* ==========================================================================
    01b · Duo split
@@ -1021,4 +1056,108 @@ html:not(.js) [data-reveal] { opacity: 1; transform: none; }
     scroll-behavior: auto !important;
   }
   [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Consultation popup — Bootstrap modal, themed through its --bs-modal-* vars.
+   Left: the brand ramp carrying the pitch. Right: the form, whose accent
+   follows the chosen service (.id-marketing / .id-publishing via consult.js).
+   ========================================================================== */
+.consult {
+  --bs-modal-border-width: 0;
+  --bs-modal-border-radius: var(--r-lg);
+  --bs-modal-inner-border-radius: var(--r-lg);
+  --bs-modal-box-shadow: var(--shadow-lg);
+  --bs-modal-bg: var(--white);
+  --bs-backdrop-opacity: 0.6;
+}
+@media (min-width: 1200px) { .consult { --bs-modal-width: 1040px; } }
+.consult__content { position: relative; overflow: hidden; box-shadow: var(--shadow-lg); }
+
+.consult__close {
+  position: absolute; top: var(--space-2); right: var(--space-2); z-index: 2;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.consult__close:hover { background: var(--pb-100); color: var(--pb-600); }
+.consult__close .icon { width: 20px; height: 20px; }
+/* Stacked layout puts the dark intro under the button. */
+@media (max-width: 991.98px) {
+  .consult__close { color: var(--white); }
+  .consult__close:hover { background: rgba(242, 242, 242, 0.14); color: var(--white); }
+}
+
+.consult__intro {
+  --accent: var(--pb-400);
+  background-image: var(--grad-brand);
+  padding: clamp(28px, 4vw, 52px) clamp(24px, 3.6vw, 48px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.consult__intro .eyebrow { margin-bottom: var(--space-3); }
+.consult__title {
+  font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem);
+  color: var(--white); max-width: 14ch;
+}
+.consult__text { margin: var(--space-4) 0 0; color: var(--on-dark-muted); font-size: var(--fs-sm); line-height: 1.7; }
+.consult__text strong { color: var(--on-dark); font-weight: 600; }
+.consult__points { margin: var(--space-5) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+.consult__points li { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--fs-sm); color: var(--on-dark); }
+.consult__points .icon { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--pb-400); }
+@media (max-width: 991.98px) {
+  .consult__intro { padding-right: 64px; }
+  .consult__points { margin-top: var(--space-4); gap: var(--space-2); }
+}
+
+.consult__formcol { padding: clamp(24px, 3.6vw, 48px); display: flex; align-items: center; }
+.consult__form, .consult__done { width: 100%; }
+.consult__form {
+  --bs-form-invalid-color: var(--pb-600);
+  --bs-form-invalid-border-color: var(--pb-600);
+}
+.consult__label {
+  display: block; margin-bottom: var(--space-2);
+  font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+}
+.consult__input {
+  min-height: 50px; padding: 0.75rem 1rem;
+  font-size: var(--fs-body); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-md); background-color: var(--white);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.consult__input::placeholder { color: var(--muted); opacity: 0.8; }
+.consult__input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+textarea.consult__input { min-height: 110px; resize: vertical; }
+.consult__input.is-invalid:focus { box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
+.consult__form .invalid-feedback { font-size: var(--fs-meta); }
+
+.consult__submit { min-height: 54px; margin-top: var(--space-2); font-size: var(--fs-body); }
+/* The publishing track hands the submit button the red ramp. */
+.consult__form.id-publishing .consult__submit { background-image: var(--grad-red); background-position: 100% 0; }
+.consult__form.id-publishing .consult__submit:hover,
+.consult__form.id-publishing .consult__submit:focus-visible { background-position: 0 0; }
+.consult__submit:disabled { opacity: 0.7; transform: none; }
+
+.consult__fail {
+  margin-bottom: var(--space-3); padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--pb-600); background: var(--surface-pb);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: var(--fs-sm); color: var(--ink);
+}
+
+.consult__done { text-align: center; padding-block: var(--space-6); outline: none; }
+.consult__done-icon {
+  display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--pb-100); color: var(--pb-600);
+}
+.consult__done-icon .icon { width: 30px; height: 30px; }
+.consult__done-title {
+  margin: var(--space-4) 0 var(--space-2);
+  font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700; color: var(--ink);
+}
+.consult__done-text { margin: 0 auto var(--space-5); max-width: 40ch; }
+
+/* Phones: Bootstrap's fullscreen modal — square corners, full height. */
+@media (max-width: 575.98px) {
+  .consult__content { border-radius: 0; }
 }
